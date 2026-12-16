@@ -1,5 +1,7 @@
 Créé le 13/11/2020 <br />
-Corrigé le 26/02/2023
+Corrigé le 26/02/2023<br>
+Depuis le 26 Septembre, DTC a été migré sur WordPress, je n'ai pas eu le courage d'éditer le script donc ça ne fonctionnait plus !<br>
+Corrigé le 16/12/2026 grâce à Claude AI, cette nouvelle version passe par le flux RSS au lieu de scrapper le site web.
 
 # DTC
 Scrapper les 5 dernières quotes de DansTonChat.com
@@ -8,13 +10,18 @@ Scrapper les 5 dernières quotes de DansTonChat.com
 https://sky3rn.fr/?q=bashfr 
 
 # Description du projet 
-Si, comme moi, tu veux t'afficher les 5 dernières quotes de DansTonChat.com dans un terminal, j'ai développé un petit script en Python, utilisant BeautifoulSoup. Le script s'exécute toutes les heures grâce à la fonction time.sleep(3600) tout à la fin du code, où 3600 correspond à une valeur exprimée en secondes. En vrai, inutile de s'actualiser toutes les heures puisqu'il n'y a qu'un quote publiée par jour. <br />
-Ça m'a pris environ 8h puisque je n'ai jamais touché à Python de ma vie, et je crois bien que je déteste ce langage maintenant ! Je me suis inspiré de plusieurs tutoriels que j'ai pu trouver sur Google et sur YouTube, et le résultat est plutôt concluant, mais j'ai bien galéré à faire fonctionner tout ça correctement..
+Si, comme moi, tu veux t'afficher les 5 dernières quotes de DansTonChat.com dans un terminal, j'ai développé un petit script en Python, utilisant BeautifulSoup. Enfin, j'avais développé un script puisque lorsque Remouk a changé le design et le contenu global de DTC en 2023, le script a forcément cassé et je l'ai laissé à l'abandon.<br>
+<br>
+Le 16 Décembre 2026, je l'ai passé un coup dans Claude AI pour effectuer une grosse correction (parce que je n'ai clairement plus le niveau pour coder un truc pareil) et voici un nouveau code fonctionnel !<br>
+<br>
+Le script s'exécute toutes les 12 heures grâce à la variable DELAI = 43200 tout au début du code, où 43200 correspond à une valeur exprimée en secondes.<br>
+<br>
+En 2020, ça m'a pris environ 8h puisque je n'ai jamais touché à Python de ma vie, et je crois bien que je déteste ce langage maintenant ! Je me suis inspiré de plusieurs tutoriels que j'ai pu trouver sur Google et sur YouTube, et le résultat est plutôt concluant, mais j'ai bien galéré à faire fonctionner tout ça correctement.. En 2026, Claude m'a rectifié ça en quelques secondes !<br>
 
 # Quelques indications :
-• Déjà, le charset, va savoir pourquoi mais en UTF-8 ça ne m'affichait pas ce que je souhaitais, chez moi, la méthode qui a fonctionné, c'est de passer ça en ISO-8859-1 (pour avoir les accents ET les smileys).<br />
-• Ensuite, côté librairies pip et tout et tout, je n'ai pas pensé à noter tout ça, donc j'espère que tu t'y connais suffisamment pour installer ce qu'il te manque !<br />
-• Les quotes s'affichent par ordre décroissant, la plus récente est tout en bas, pour passer en croissant il faut modifier range(4, -1, -1) en range(5)
+• Le code ne tient pas compte des quotes en images, uniquement les textuelles.<br />
+• Il faut installer les bibliothèques (sur Debian, Ubuntu et dérivées) : sudo apt install python3-requests python3-bs4<br />
+• Les quotes s'affichent par ordre chronologique, la plus récente tout en bas. Pour l'avoir en haut, remplace reversed(quotes) par quotes !
 <br /><br />
 J'ai donc mis ça dans un fichier que j'ai nommé dtc.py je l'exécute simplement avec la commande python3 ! <br />
 Personnellement, j'ai mis ça dans une fenêtre Conky qui est tout le temps affichée sur mon bureau sur Linux. 
